@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Stream</title>
+</head>
+
+<body>
+
+<h1>Realtime AI Vision</h1>
+
+<img id="video" width="800">
+
+<pre id="output"></pre>
+
+<script>
+
+const img = document.getElementById("video")
+const output = document.getElementById("output")
+
+const ws = new WebSocket(
+    "ws://127.0.0.1:8000/ws"
+)
+
+ws.onmessage = (event) => {
+
+    const data = JSON.parse(event.data)
+
+    img.src =
+        "data:image/jpeg;base64," +
+        data.frame
+
+    output.textContent =
+        JSON.stringify(data.detections, null, 2)
+}
+
+</script>
+
+</body>
+
+</html>
